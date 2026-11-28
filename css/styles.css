@@ -606,3 +606,6 @@ html { scroll-behavior: smooth; }
 section { scroll-margin-top: 80px; }   /* sections don't hide behind the navbar */
 body { padding-top: 0; }               /* hero starts under the navbar */
 .hero { padding-top: 80px; }
+
+.cursor { color: #6ea8fe; animation: blink 0.8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
