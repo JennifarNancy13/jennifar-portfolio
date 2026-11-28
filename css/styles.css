@@ -193,3 +193,51 @@ body{
   left: 0;
   color: #0d6efd;
 }
+
+/* ---------- Card hover + click highlight ---------- */
+.skill-box {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              border-color 0.25s ease, background 0.25s ease;
+}
+
+.skill-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(13, 110, 253, 0.22);
+  border-color: rgba(13, 110, 253, 0.4);
+}
+
+/* clicked / selected card */
+.skill-box.active {
+  border-color: #0d6efd;
+  background: #eef4ff;
+  box-shadow: 0 12px 28px rgba(13, 110, 253, 0.3);
+}
+
+.skill-box.active h5 {
+  color: #0d6efd;
+}
+
+/* ---------- Skill tags ---------- */
+.skill-item {
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.skill-item:hover {
+  background: #0d6efd;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* clicked tag */
+.skill-item.selected {
+  background: #0d6efd;
+  color: #fff;
+}
+
+/* tags inside an active card get a white background so they stand out */
+.skill-box.active .skill-item:not(.selected):not(:hover) {
+  background: #fff;
+}
