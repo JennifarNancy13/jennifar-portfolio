@@ -83,3 +83,34 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typingEl) { type(); }
 
 });
+
+  /* ---------- Navbar: shrink on scroll + highlight current section ---------- */
+  var nav = document.querySelector(".custom-nav");
+  var navLinks = document.querySelectorAll(".custom-nav .nav-link");
+  var sections = document.querySelectorAll("section[id]");
+
+  function onScroll() {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+
+    var current = "home";
+    sections.forEach(function (sec) {
+      if (window.scrollY >= sec.offsetTop - 120) { current = sec.id; }
+    });
+
+    navLinks.forEach(function (link) {
+      link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+    });
+  }
+
+  window.addEventListener("scroll", onScroll);
+  onScroll();
+
+  // close the mobile menu after clicking a link
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      var menu = document.getElementById("navMenu");
+      if (menu.classList.contains("show")) {
+        menu.classList.remove("show");
+      }
+    });
+  });
