@@ -167,3 +167,29 @@ body{
   padding: 18px 0;
   font-size: 0.9rem;
 }
+
+#about p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;          /* avoids big gaps between words on mobile */
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* the roles list: keep it left-aligned and compact */
+#about ul.focus {
+  text-align: left;
+  padding-left: 0;
+  list-style: none;
+}
+#about ul.focus li {
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: 8px;
+}
+#about ul.focus li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #0d6efd;
+}
