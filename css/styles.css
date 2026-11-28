@@ -391,3 +391,128 @@ body{
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(13, 110, 253, 0.35);
 }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  /* OPTION 1: keep your current image (change the path) */
+  background: url("images/hero-bg.jpg") center / cover no-repeat;
+  /* OPTION 2: dark gradient, no image needed. Delete the line above and use this: */
+  /* background: linear-gradient(135deg, #0f1419, #1b2735 50%, #0d6efd33); */
+  color: #fff;
+  overflow: hidden;
+}
+
+/* dark layer so the text is always readable, even over the keyboard */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 12, 16, 0.92) 0%,
+                                     rgba(10, 12, 16, 0.75) 55%,
+                                     rgba(10, 12, 16, 0.45) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: heroFade 1s ease both;
+}
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-hello {
+  color: #6ea8fe;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.hero-name {
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  transition: transform 0.3s, text-shadow 0.3s;
+  cursor: default;
+}
+.hero-name:hover {
+  transform: scale(1.03);
+  text-shadow: 0 0 24px rgba(13, 110, 253, 0.8);
+}
+
+.hero-role {
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  font-weight: 500;
+  min-height: 2.4rem;
+}
+.typing-text { color: #6ea8fe; font-weight: 600; }
+.cursor { color: #6ea8fe; animation: blink 0.8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-sub {
+  color: #ced4da;
+  margin: 10px 0 28px;
+  letter-spacing: 1px;
+}
+
+/* ---------- Buttons ---------- */
+.hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+.hero-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(13, 110, 253, 0.5);
+}
+.hero-btn.btn-light:hover { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+.hero-btn.btn-outline-light:hover { background: #fff; color: #212529; }
+.hero-btn:active { transform: scale(0.96); }
+
+/* ---------- Social icons ---------- */
+.hero-social { margin-top: 30px; }
+.hero-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 8px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 1.3rem;
+  transition: all 0.25s;
+}
+.hero-social a:hover {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.5);
+}
+
+/* ---------- Navbar ---------- */
+.navbar .nav-link { position: relative; transition: color 0.2s; }
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: #0d6efd;
+  transition: width 0.25s, left 0.25s;
+}
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after { width: 70%; left: 15%; }
+
+html { scroll-behavior: smooth; }
